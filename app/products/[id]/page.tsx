@@ -3,11 +3,12 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowRight, MessageCircle, Phone, Sparkles, Star } from 'lucide-react';
+import { ArrowRight, MessageCircle, Phone, Sparkles, Star, Truck } from 'lucide-react';
 import { Suspense } from 'react';
 import BackToRecommend from '@/components/BackToRecommend';
 import ConsultationHeader from '@/components/ConsultationHeader';
 import ProductCard from '@/components/ProductCard';
+import SeasonNote from '@/components/SeasonNote';
 import { getProduct, getSettings, getVisibleProducts } from '@/lib/products';
 import { TAGS, priceLines } from '@/lib/productInfo';
 import { KAKAO_URL } from '@/lib/contact';
@@ -67,6 +68,12 @@ export default async function ProductPage({ params }: Props) {
                 <small>정관장 공식 정가 기준 · 명절·행사 할인은 매장으로 문의해 주세요</small>
               </div>
             )}
+            {/* ChatGPT·검색으로 바로 들어온 전국 손님이 가격만 보고 나가지 않도록 */}
+            <div className="pd-ship">
+              <Truck size={20} />
+              <p><strong>전국 어디든 선물 포장해서 보내 드려요</strong><span>매장에서 상담 후 택배 발송 · 받는 분 주소를 몰라도 연락처만 있으면 돼요</span></p>
+            </div>
+            {settings.seasonOn && <SeasonNote text={settings.seasonText} />}
             {settings.promoOn && <p className="pd-promo">{settings.promoText}</p>}
 
             <dl className="pd-spec">

@@ -14,6 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/personal`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${SITE_URL}/business`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${SITE_URL}/recommend`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${SITE_URL}/seollal`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${SITE_URL}/products`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     ...products.map((p) => ({ url: `${SITE_URL}/products/${p.id}`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.6 })),
     { url: `${SITE_URL}/catalog`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },

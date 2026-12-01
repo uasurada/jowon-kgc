@@ -221,6 +221,15 @@ function SettingsCard({ settings, onSaved }: { settings: SiteSettings; onSaved: 
           className="mt-2 w-full px-3 py-2 border border-gray-300 rounded-lg text-sm disabled:bg-gray-50 disabled:text-gray-400" />
         <p className="mt-1 text-xs text-gray-500">제품 안내·맞춤 추천 화면 위쪽에 빨간 띠로 보입니다. 할인 금액은 적지 않는 것을 권합니다.</p>
       </div>
+      <div>
+        <label className="inline-flex items-center gap-2 text-sm font-bold text-gray-900">
+          <input type="checkbox" checked={s.seasonOn} onChange={(e) => setS({ ...s, seasonOn: e.target.checked })} className="w-4 h-4 accent-red-600" />
+          명절 선물 안내 띄우기
+        </label>
+        <input value={s.seasonText} onChange={(e) => setS({ ...s, seasonText: e.target.value })} disabled={!s.seasonOn} maxLength={120}
+          className="mt-2 w-full px-3 py-2 border border-gray-300 rounded-lg text-sm disabled:bg-gray-50 disabled:text-gray-400" />
+        <p className="mt-1 text-xs text-gray-500">홈·제품 안내·제품 상세 화면에 보이고, 누르면 <a href="/seollal" target="_blank" className="text-red-600 underline">설 선물 가이드</a>로 이동합니다. 명절이 끝나면 꺼 주세요.</p>
+      </div>
       <div className="flex justify-end">
         <button onClick={save} disabled={!dirty || saving} className="px-4 py-2 rounded-lg bg-red-600 text-white text-sm font-semibold disabled:bg-gray-300">
           {saving ? '저장 중…' : '설정 저장'}

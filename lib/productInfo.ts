@@ -31,12 +31,16 @@ export interface SiteSettings {
   priceMode: PriceMode;   // 정가 그대로 / 가격대만 / 숨김
   promoOn: boolean;       // 행사 중 안내
   promoText: string;
+  seasonOn: boolean;      // 명절 선물 안내 (제품 화면·홈에 띠, 설 선물 가이드로 연결)
+  seasonText: string;
 }
 
 export const DEFAULT_SETTINGS: SiteSettings = {
   priceMode: 'list',
   promoOn: false,
   promoText: '지금 매장 행사 중이에요. 할인 혜택은 상담 때 안내드립니다.',
+  seasonOn: false,
+  seasonText: '설 선물 상담 받고 있어요. 연휴 전에 택배가 마감되니 미리 문의해 주세요.',
 };
 
 export const PRICE_MODE_LABEL: Record<PriceMode, string> = {

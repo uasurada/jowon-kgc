@@ -68,6 +68,8 @@ export async function saveSettings(input: Partial<SiteSettings>): Promise<SiteSe
     priceMode: modes.includes(input.priceMode as PriceMode) ? (input.priceMode as PriceMode) : cur.priceMode,
     promoOn: typeof input.promoOn === 'boolean' ? input.promoOn : cur.promoOn,
     promoText: typeof input.promoText === 'string' ? input.promoText.trim().slice(0, 120) || DEFAULT_SETTINGS.promoText : cur.promoText,
+    seasonOn: typeof input.seasonOn === 'boolean' ? input.seasonOn : cur.seasonOn,
+    seasonText: typeof input.seasonText === 'string' ? input.seasonText.trim().slice(0, 120) || DEFAULT_SETTINGS.seasonText : cur.seasonText,
   };
   await sql!`
     INSERT INTO site_settings (key, value) VALUES ('products', ${JSON.stringify(next)}::jsonb)
@@ -160,6 +162,8 @@ export async function getProductImage(id: string) {
 /** 저장 후 홈페이지의 제품 화면을 새로 만든다 */
 function refreshProductPages(id?: string) {
   try {
+    revalidatePath('/');
+    revalidatePath('/seollal');
     revalidatePath('/products');
     revalidatePath('/recommend');
     revalidatePath('/recommend/store');

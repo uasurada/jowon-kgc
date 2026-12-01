@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import MobileNav from '@/components/MobileNav';
+import SeasonNote from '@/components/SeasonNote';
+import { getSettings } from '@/lib/products';
 import {
   ArrowRight, BookOpen, Building2, Check, ChevronDown, Clock3,
   CreditCard, MapPin, MessageCircle, Navigation, PackageCheck,
@@ -15,6 +17,9 @@ import storeEntrance from '../img/KakaoTalk_20260928_162936624.jpg';
 import { KAKAO_URL } from '@/lib/contact';
 
 export const metadata: Metadata = { alternates: { canonical: '/' } };
+
+// 명절 안내 띠를 관리자 설정으로 켜고 끄므로 10분마다 다시 만든다
+export const revalidate = 600;
 
 const kakaoUrl = KAKAO_URL;
 const naverMapUrl = 'https://map.naver.com/v5/search/%EA%B2%BD%EA%B8%B0%20%EC%88%98%EC%9B%90%EC%8B%9C%20%EC%9E%A5%EC%95%88%EA%B5%AC%20%EA%B2%BD%EC%88%98%EB%8C%80%EB%A1%9C%20935';
@@ -41,7 +46,8 @@ const faqSchema = {
   })),
 };
 
-export default function LandingPage() {
+export default async function LandingPage() {
+  const settings = await getSettings().catch(() => null);
   return (
     <main className="site-shell">
       <div className="notice-bar">
@@ -92,6 +98,8 @@ export default function LandingPage() {
         <div><MapPin /><span><small>매장 위치</small><strong>경수대로 935, 1층 105호</strong></span></div>
         <div><Truck /><span><small>주문·배송</small><strong>비대면 주문 · 전국 택배</strong></span></div>
       </section>
+
+      {settings?.seasonOn && <div className="home-season"><SeasonNote text={settings.seasonText} /></div>}
 
       <section id="store" className="section store-story">
         <div className="section-heading">

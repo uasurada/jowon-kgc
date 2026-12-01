@@ -38,6 +38,7 @@ const PAGE_NAMES: Record<string, string> = {
   '/business': '기업·단체 주문',
   '/catalog': '카탈로그',
   '/products': '전체 제품',
+  '/seollal': '설 선물 가이드',
   '/recommend': '맞춤 추천',
   '/recommend/store': '매장 태블릿 추천',
   '/gift': '선물 주소 입력 (받는 분)',

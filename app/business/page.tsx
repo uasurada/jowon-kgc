@@ -10,6 +10,7 @@ import { ORG_TYPES, isValidEmail } from '@/lib/emailCheck';
 import { getAttribution } from '@/lib/attribution';
 import storePhoto from '../../img/KakaoTalk_20260928_162936624_08.jpg';
 import { KAKAO_URL } from '@/lib/contact';
+import BizReasons from '@/components/BizReasons';
 
 const PURPOSES = ['직원 선물', '거래처 선물', '행사 답례품', '기타'];
 const QUANTITIES = ['30~49세트', '50~99세트', '100~199세트', '200세트 이상'];
@@ -72,6 +73,11 @@ export default function BusinessOrderConsultation() {
         <div><FileText /><span><strong>견적서 발행</strong><small>결재용 구성안 제공</small></span></div>
         <div><Building2 /><span><strong>수량별 상담</strong><small>예산에 맞춘 제품 구성</small></span></div>
         <div><Truck /><span><strong>전국 배송</strong><small>여러 주소 개별 발송 상담</small></span></div>
+      </section>
+
+      <section className="biz-reasons-wrap" aria-label="담당자가 편한 이유">
+        <h2>담당자님은 수량과 예산만 알려 주세요</h2>
+        <BizReasons />
       </section>
 
       <section className="consult-body">

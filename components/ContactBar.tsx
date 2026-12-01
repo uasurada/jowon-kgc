@@ -6,7 +6,7 @@ import { KAKAO_URL, TEL_HREF } from '@/lib/contact';
 
 /** 휴대폰 화면 아래에 붙는 전화·카톡 버튼 (PC에서는 숨김). 상담 신청서·관리자·매장 태블릿 화면에는 띄우지 않는다 */
 function showOn(path: string) {
-  return path === '/' || path === '/products' || path.startsWith('/products/') || path === '/recommend' || path === '/catalog';
+  return path === '/' || path === '/products' || path.startsWith('/products/') || path === '/recommend' || path === '/catalog' || path === '/seollal';
 }
 
 export default function ContactBar() {
