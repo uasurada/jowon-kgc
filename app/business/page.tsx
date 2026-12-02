@@ -79,7 +79,7 @@ ${formData.message}` : ''}` } : formData,
 
       <section className="business-benefits">
         <div><FileText /><span><strong>견적서 발행</strong><small>결재용 구성안 제공</small></span></div>
-        <div><Gift /><span><strong>수량에 따른 혜택 제공</strong><small>견적서에 함께 적어 드려요</small></span></div>
+        <div><Gift /><span><strong>수량에 따른 혜택 제공</strong><small>수량·예산에 맞춰 상담</small></span></div>
         <div><Truck /><span><strong>전국 배송</strong><small>여러 주소 개별 발송 상담</small></span></div>
       </section>
 
@@ -119,7 +119,6 @@ ${formData.message}` : ''}` } : formData,
             <p className="form-notice">
               기업·단체 주문은 <strong>선입금 또는 법인카드 결제 확인 후 출고</strong>됩니다.<br />
               입금은 <strong>정관장 조원점(예금주 박시영) 계좌로만</strong> 안내드리며, 정관장 제품 외 타 업체 물품의 대리 구매나 대금 송금 요청에는 응하지 않습니다.<br />
-              수량에 따른 혜택은 모두 <strong>회사·기관 명의 견적서와 세금계산서에 그대로 표기</strong>되어 결재와 정산이 투명합니다.<br />
               택배 송장의 보내는 분 주소는 반품·교환 처리를 위해 <strong>정관장 조원점 매장 주소</strong>로 표기되며, 보내는 분 성함과 연락처만 주문하신 회사·담당자 정보로 기재됩니다.
             </p>
             <PrivacyConsent checked={privacyConsent} onChange={setPrivacyConsent} className="privacy-box" />
