@@ -1,6 +1,7 @@
 // lib/products.ts — 제품·홈페이지 설정 DB 조회/저장 (서버 전용)
 import { revalidatePath } from 'next/cache';
 import { sql } from './db';
+import { pingIndexNow } from './indexnow';
 import { DEFAULT_SETTINGS, type PriceMode, type Product, type SiteSettings } from './productInfo';
 
 type Row = Record<string, unknown>;
@@ -136,7 +137,7 @@ export async function createProduct(fields: Record<string, unknown>): Promise<st
     `INSERT INTO products (${keys.join(', ')}) VALUES (${keys.map((k, i) => `$${i + 1}${k === 'opts' ? '::jsonb' : ''}`).join(', ')})`,
     keys.map((k) => data[k]),
   );
-  refreshProductPages();
+  refreshProductPages(id);
   return id;
 }
 
@@ -170,4 +171,5 @@ function refreshProductPages(id?: string) {
     if (id) revalidatePath(`/products/${id}`);
     revalidatePath('/sitemap.xml');
   } catch { /* 스크립트 등 요청 밖에서 호출되면 무시 */ }
+  pingIndexNow(['/', '/seollal', '/products', ...(id ? [`/products/${id}`] : [])]);
 }
