@@ -105,7 +105,7 @@ body { background: #fff; color: var(--ink); }
 .header-call { display: flex; align-items: center; gap: 8px; color: var(--kgc-red); font-size: 14px; font-weight: 800; }
 
 .hero { position: relative; min-height: 670px; color: #fff; display: flex; align-items: center; }
-.hero-photo,.hero-shade { position: absolute; inset: 0; }
+.hero-photo,.hero-shade { position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
 .hero-photo img { object-position: center 57%; }
 .hero-shade { background: linear-gradient(90deg, rgba(16,13,11,.88) 0%, rgba(17,13,10,.67) 38%, rgba(17,13,10,.1) 72%), linear-gradient(0deg, rgba(0,0,0,.28), transparent 45%); }
 .hero-content { position: relative; z-index: 2; width: 100%; max-width: 1200px; margin: auto; padding: 78px 28px 100px; }
@@ -217,7 +217,7 @@ body { background: #fff; color: var(--ink); }
 .consult-brand img { width: 132px; height: auto; }
 .consult-brand strong { font-size: 15px; }.consult-brand small { padding-left: 10px; border-left: 1px solid #d9d4cc; color: #847e76; font-size: 11px; }
 .consult-hero { position: relative; min-height: 440px; display: flex; align-items: center; color: #fff; }
-.consult-hero-image,.consult-hero-shade { position: absolute; inset: 0; }
+.consult-hero-image,.consult-hero-shade { position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
 .consult-hero-image img { object-position: center 49%; }
 .personal-hero .consult-hero-image img { object-position: center 48%; }
 .consult-hero-shade { background: linear-gradient(90deg,rgba(16,13,11,.9),rgba(16,13,11,.6) 45%,rgba(16,13,11,.12)); }
@@ -561,7 +561,7 @@ a.pd-card:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(36,2
 /* 매장 태블릿: 제품 상세 크게 보기 */
 .pd-card-button { width: 100%; text-align: left; cursor: pointer; }
 .pd-card-button:active { transform: scale(.99); }
-.rc-detail { position: fixed; inset: 0; z-index: 100; background: rgba(20,17,14,.6); display: grid; place-items: center; padding: 24px; }
+.rc-detail { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 100; background: rgba(20,17,14,.6); display: grid; place-items: center; padding: 24px; }
 .rc-detail-card { position: relative; width: min(100%, 1040px); max-height: calc(100vh - 48px); overflow-y: auto; background: #fff; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; padding: 36px 36px 100px; }
 .rc-detail-image { position: relative; aspect-ratio: 1 / 1; }
 .rc-detail-image img { object-fit: contain; }
@@ -631,8 +631,8 @@ a.pd-card:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(36,2
 
 /* ───────── 매장 태블릿: 매장 사진 배경 + 반투명 유리 느낌 ───────── */
 .rc-store-page { position: relative; min-height: 100vh; background: #14110e; color: #fff; }
-.rc-store-bg { position: fixed; inset: 0; z-index: 0; }
-.rc-store-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16,13,11,.7) 0%, rgba(16,13,11,.82) 35%, rgba(16,13,11,.92) 100%); }
+.rc-store-bg { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 0; }
+.rc-store-bg::after { content: ''; position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: linear-gradient(180deg, rgba(16,13,11,.7) 0%, rgba(16,13,11,.82) 35%, rgba(16,13,11,.92) 100%); }
 .rc-store-page .rc-store-header { position: relative; z-index: 2; height: 84px; padding: 0 44px; display: flex; justify-content: space-between; align-items: center; gap: 20px; background: transparent; border-bottom: 1px solid rgba(255,255,255,.12); }
 .rc-store-brand { display: flex; align-items: center; gap: 16px; }
 .rc-store-brand img { width: 150px; height: auto; }
@@ -856,3 +856,17 @@ a.pd-card:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(36,2
 .home-season { max-width: 1144px; margin: 28px auto 0; padding: 0 28px; }
 .home-season .season-note { margin: 0; }
 @media (max-width: 767px) { .home-season { margin-top: 16px; padding: 0 16px; } }
+
+/* 배경 사진: Tailwind 유틸리티(@layer)를 못 읽는 구형 브라우저에서도 꽉 차게 */
+.rc-store-bg img, .hero-photo img, .consult-hero-image img { object-fit: cover; }
+
+/* 구형 태블릿·브라우저(aspect-ratio 미지원: 크롬 88·사파리 15 이전)에서 사진 칸 높이가 0이 되어 사진이 안 보이는 문제 */
+@supports not (aspect-ratio: 1 / 1) {
+  .pd-card-image { height: 0; padding-top: 75%; }
+  .pd-detail-image, .rc-detail-image { height: 0; padding-top: 100%; }
+  .rc-store .pd-card-image { height: 0; padding-top: 75%; }
+}
+@supports not (aspect-ratio: 1 / 1) {
+  @media (min-width: 768px) { .rc-store .pd-card-image { height: 122px; padding-top: 0; } }
+}
+
