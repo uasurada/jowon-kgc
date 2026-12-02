@@ -410,15 +410,18 @@ body { background: #fff; color: var(--ink); }
 .pd-ship p { display: grid; gap: 3px; word-break: keep-all; }
 .pd-ship strong { font-size: 15px; color: #211f1c; }
 .pd-ship span { font-size: 13px; color: #5f5a52; line-height: 1.55; }
-.pd-trust { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; color: #5f5a52; font-size: 12.5px; font-weight: 700; }
-.pd-trust svg { color: var(--kgc-red); }
-.pd-trust span + span::before { content: '·'; margin-right: 10px; color: #c9c2b8; }
-.pd-biz { margin-top: 10px; padding: 13px 16px; display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid #e3ddd4; border-left: 3px solid var(--kgc-red); word-break: keep-all; }
+.pd-trust { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: #5f5a52; font-size: 12.5px; font-weight: 700; }
+.pd-trust span { white-space: nowrap; }
+.pd-trust span::before { content: '✓'; margin-right: 4px; color: var(--kgc-red); }
+.pd-biz { margin-top: 10px; padding: 13px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; background: #fff; border: 1px solid #e3ddd4; border-left: 3px solid var(--kgc-red); word-break: keep-all; }
 .pd-biz > svg { flex-shrink: 0; color: var(--kgc-red); }
 .pd-biz span { flex: 1; display: grid; gap: 2px; font-size: 12.5px; color: #5f5a52; line-height: 1.5; }
 .pd-biz strong { font-size: 15px; color: #211f1c; }
 .pd-biz b { flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px; color: var(--kgc-red); font-size: 13px; }
+@media (max-width: 480px) { .pd-biz { gap: 8px 12px; } .pd-biz span { flex-basis: calc(100% - 32px); } .pd-biz b { margin-left: 32px; } }
 .pd-card-price small { margin-right: 4px; color: #9a938a; font-size: 10.5px; font-weight: 700; }
+.biz-hero-cta { margin-top: 18px; align-self: flex-start; }
+#quote { scroll-margin-top: 110px; }
 .biz-vendor dl { margin: 12px 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 13px; }
 .biz-vendor dt { color: #8b847b; }
 .biz-vendor dd { color: #211f1c; font-weight: 700; word-break: keep-all; }

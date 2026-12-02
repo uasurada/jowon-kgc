@@ -74,6 +74,7 @@ ${formData.message}` : ''}` } : formData,
           <h1>수량과 예산에 맞춘<br />기업 선물 제안.</h1>
           <p>직원·거래처 선물부터 행사 답례품까지 견적, 결제, 전국 배송을 한 번에 상담해 드립니다.</p>
           <div className="consult-proof"><span><ReceiptText /> 견적·세금계산서</span><span><Truck /> 일괄·개별 배송</span><span><Clock /> 접수 당일 연락</span></div>
+          <a href="#quote" className="button button-red biz-hero-cta">무료 견적 요청하기 <ArrowRight size={16} /></a>
         </div>
       </section>
 
@@ -89,7 +90,7 @@ ${formData.message}` : ''}` } : formData,
       </section>
 
       <section className="consult-body">
-        <div className="consult-form-wrap">
+        <div className="consult-form-wrap" id="quote">
           <div className="form-intro"><span>기업 견적 문의</span><h2>필요한 주문 정보를 알려주세요.</h2><p>영업시간(월–토 10:00–20:00)에 접수하시면 <strong>당일 연락</strong>드려요. 저녁·일요일 접수는 다음 영업일 오전에 연락드립니다.</p></div>
           {product && <p className="form-notice"><strong>관심 제품: {product}</strong><br />견적 요청과 함께 전달되며, 수량에 맞춘 구성으로 안내드립니다.</p>}
           <div className="modern-form">
