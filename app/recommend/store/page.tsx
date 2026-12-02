@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { MessageCircle, ShieldCheck } from 'lucide-react';
 import Recommender from '@/components/Recommender';
+import StoreFeedback from '@/components/StoreFeedback';
 import { getSettings, getVisibleProducts } from '@/lib/products';
 import storeShelf from '../../../img/KakaoTalk_20260928_162936624_08.jpg';
 
@@ -37,6 +38,7 @@ export default async function StoreRecommendPage() {
       <div className="rc-wrap">
         <Recommender products={products} settings={settings} store />
       </div>
+      <StoreFeedback />
     </main>
   );
 }

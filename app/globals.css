@@ -874,3 +874,10 @@ a.pd-card:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(36,2
 .rc-store .pd-card-image { width: 100%; height: 150px; padding-top: 0; overflow: hidden; }
 .rc-store .pd-card-image img { position: static !important; display: block; width: 100% !important; height: 100% !important; }
 @media (min-width: 768px) { .rc-store .pd-card-image { height: 180px; } }
+
+/* 매장 태블릿: 누르는 순간 확실히 눌린 느낌 (StoreFeedback이 is-pressed를 붙인다) */
+.rc-store-page button, .rc-store-page a { -webkit-tap-highlight-color: transparent; }
+.rc-store-page .is-pressed { transform: scale(.96) !important; filter: brightness(.88); transition: transform .06s, filter .06s !important; }
+.rc-store-page .rc-options button.is-pressed { background: #ebe6de; border-color: #8f877d; }
+.rc-store-page .rc-options button.selected.is-pressed { background: #3a3631; }
+
