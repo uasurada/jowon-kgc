@@ -75,7 +75,6 @@ export async function POST(request: NextRequest) {
       const missing = [
         !String(formData.companyName ?? '').trim() && '회사·기관명',
         !(ORG_TYPES as readonly string[]).includes(formData.orgType) && '기관 구분',
-        !String(formData.department ?? '').trim() && '부서명',
         !String(formData.contactName ?? '').trim() && '담당자명',
         !String(formData.phone ?? '').trim() && '연락처',
         !isValidEmail(formData.email) && '이메일',
@@ -94,7 +93,7 @@ export async function POST(request: NextRequest) {
         email: String(formData.email).trim(),
         company_name: formData.companyName,
         org_type: formData.orgType,
-        department: String(formData.department).trim(),
+        department: String(formData.department ?? '').trim() || null,
         job_title: String(formData.jobTitle ?? '').trim() || null,
         purpose: formData.purpose, // id (employee/client...)
         quantity: formData.quantity,

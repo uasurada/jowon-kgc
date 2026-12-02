@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowRight, MessageCircle, Phone, Sparkles, Star, Truck } from 'lucide-react';
+import { ArrowRight, Building2, MessageCircle, Phone, ShieldCheck, Sparkles, Star, Truck } from 'lucide-react';
 import { Suspense } from 'react';
 import BackToRecommend from '@/components/BackToRecommend';
 import ConsultationHeader from '@/components/ConsultationHeader';
@@ -73,6 +73,14 @@ export default async function ProductPage({ params }: Props) {
               <Truck size={20} />
               <p><strong>전국 어디든 선물 포장해서 보내 드려요</strong><span>매장에서 상담 후 택배 발송 · 받는 분 주소를 몰라도 연락처만 있으면 돼요</span></p>
             </div>
+            {/* 정가만 보고 비싸다고 나가지 않도록: 공식 가맹점에서 사는 이유 */}
+            <p className="pd-trust"><ShieldCheck size={15} /><span>공식 가맹점 정품</span><span>매장 교환·반품</span><span>선물 포장</span></p>
+            {/* 제품 페이지로 바로 들어온 회사 구매 담당자를 기업 견적으로 */}
+            <Link href={`/business?product=${encodeURIComponent(p.name)}`} className="pd-biz">
+              <Building2 size={20} />
+              <span><strong>회사·단체 선물이세요?</strong>수량별 혜택 · 견적서 · 세금계산서 · 여러 주소 배송</span>
+              <b>견적 받기 <ArrowRight size={15} /></b>
+            </Link>
             {settings.seasonOn && <SeasonNote text={settings.seasonText} />}
             {settings.promoOn && <p className="pd-promo">{settings.promoText}</p>}
 

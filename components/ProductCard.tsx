@@ -31,7 +31,7 @@ export default function ProductCard({ product: p, priceMode, option, reasons, hr
         {reasons && reasons.length > 0 && (
           <p className="pd-reasons">{reasons.map((r) => <span key={r}>{r}</span>)}</p>
         )}
-        {price && <p className="pd-card-price">{price}</p>}
+        {price && <p className="pd-card-price">{priceMode === 'list' && <small>정가</small>}{price}</p>}
       </div>
     </>
   );
