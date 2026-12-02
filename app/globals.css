@@ -864,9 +864,13 @@ a.pd-card:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(36,2
 @supports not (aspect-ratio: 1 / 1) {
   .pd-card-image { height: 0; padding-top: 75%; }
   .pd-detail-image, .rc-detail-image { height: 0; padding-top: 100%; }
-  .rc-store .pd-card-image { height: 0; padding-top: 75%; }
-}
-@supports not (aspect-ratio: 1 / 1) {
-  @media (min-width: 768px) { .rc-store .pd-card-image { height: 122px; padding-top: 0; } }
 }
 
+/* 매장 태블릿 결과 카드: 버튼 안에서 겹쳐 놓는(absolute) 사진을 구형 브라우저가 못 그리는 경우가 있어
+   높이가 정해진 칸 안에 사진을 그냥 쌓아 둔다 */
+.rc-store .pd-card-button { display: block; }
+.rc-store .pd-card-button .pd-card-body { display: block; }
+.rc-store .pd-card-button .pd-card-body > * + * { margin-top: 5px; }
+.rc-store .pd-card-image { width: 100%; height: 150px; padding-top: 0; overflow: hidden; }
+.rc-store .pd-card-image img { position: static !important; display: block; width: 100% !important; height: 100% !important; }
+@media (min-width: 768px) { .rc-store .pd-card-image { height: 180px; } }
