@@ -78,7 +78,7 @@ export default async function ProductPage({ params }: Props) {
             {/* 제품 페이지로 바로 들어온 회사 구매 담당자를 기업 견적으로 */}
             <Link href={`/business?product=${encodeURIComponent(p.name)}`} className="pd-biz">
               <Building2 size={20} />
-              <span><strong>회사·단체 선물이세요?</strong>수량별 혜택 · 견적서 · 세금계산서 · 여러 주소 배송</span>
+              <span><strong>회사·단체 선물이세요?</strong>수량에 따른 혜택 제공 · 견적서 · 세금계산서 · 여러 주소 배송</span>
               <b>견적 받기 <ArrowRight size={15} /></b>
             </Link>
             {settings.seasonOn && <SeasonNote text={settings.seasonText} />}

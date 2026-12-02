@@ -79,7 +79,7 @@ ${formData.message}` : ''}` } : formData,
 
       <section className="business-benefits">
         <div><FileText /><span><strong>견적서 발행</strong><small>결재용 구성안 제공</small></span></div>
-        <div><Gift /><span><strong>수량별 혜택</strong><small>견적서에 함께 담아 드려요</small></span></div>
+        <div><Gift /><span><strong>수량에 따른 혜택 제공</strong><small>견적서에 함께 적어 드려요</small></span></div>
         <div><Truck /><span><strong>전국 배송</strong><small>여러 주소 개별 발송 상담</small></span></div>
       </section>
 
