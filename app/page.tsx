@@ -22,7 +22,7 @@ export const metadata: Metadata = { alternates: { canonical: '/' } };
 export const revalidate = 600;
 
 const kakaoUrl = KAKAO_URL;
-const naverMapUrl = 'https://map.naver.com/v5/search/%EA%B2%BD%EA%B8%B0%20%EC%88%98%EC%9B%90%EC%8B%9C%20%EC%9E%A5%EC%95%88%EA%B5%AC%20%EA%B2%BD%EC%88%98%EB%8C%80%EB%A1%9C%20935';
+const naverMapUrl = 'https://map.naver.com/p/entry/place/20945563';
 
 // 검색·AI 답변에 그대로 인용될 수 있으므로 확인된 사실만 적는다
 const faqItems = [
