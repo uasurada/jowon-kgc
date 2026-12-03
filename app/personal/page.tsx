@@ -9,6 +9,7 @@ import PrivacyConsent from '@/components/PrivacyConsent';
 import ConsultationHeader from '@/components/ConsultationHeader';
 import { openAddressSearch } from '@/lib/postcode';
 import { getAttribution } from '@/lib/attribution';
+import { useFormFunnel } from '@/lib/useFormFunnel';
 import storePhoto from '../../img/KakaoTalk_20260928_162936624_04.jpg';
 import { KAKAO_URL } from '@/lib/contact';
 
@@ -38,19 +39,31 @@ export default function PersonalGiftConsultation() {
   const searchAddress = () =>
     openAddressSearch((zipcode, address1) => setFormData((prev) => ({ ...prev, zipcode, address1 })));
   const valid = formData.name && formData.phone && formData.budget && giftValid && privacyConsent;
+  const missing = [
+    isGift && !formData.recipientName.trim() && '받는 분 성함',
+    isGift && formData.recipientPhone.replace(/\D/g, '').length < 9 && '받는 분 연락처',
+    knowsAddress && !formData.address1.trim() && '받는 분 주소',
+    !formData.budget && '예산',
+    !formData.name && '성함',
+    !formData.phone && '연락처',
+    !privacyConsent && '개인정보 동의',
+  ].filter((m): m is string => !!m);
+  const funnel = useFormFunnel('personal', { ...formData, privacyConsent }, missing);
 
   const handleSubmit = async () => {
     if (!valid) return;
     setIsSubmitting(true);
+    funnel('submit');
     try {
       const res = await fetch('/api/submit', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ formType: 'personal', formData: withProduct(formData), meta: getAttribution() }),
       });
       const result = await res.json();
+      funnel(result.success ? 'done' : 'fail');
       if (result.success) setSubmitted(true);
       else alert('오류가 발생했습니다: ' + result.error);
-    } catch { alert('네트워크 오류가 발생했습니다. 다시 시도해주세요.'); }
+    } catch { funnel('fail'); alert('네트워크 오류가 발생했습니다. 다시 시도해주세요.'); }
     finally { setIsSubmitting(false); }
   };
 

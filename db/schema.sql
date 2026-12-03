@@ -150,3 +150,17 @@ CREATE TABLE IF NOT EXISTS contact_clicks (
   ip_hash     TEXT
 );
 CREATE INDEX IF NOT EXISTS contact_clicks_created_at_idx ON contact_clicks (created_at);
+
+-- 상담 신청서 진행 단계 (2026-12). 입력 내용은 남기지 않고 어디까지 왔는지만 본다
+CREATE TABLE IF NOT EXISTS form_events (
+  id          BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
+  form        TEXT NOT NULL,  -- personal / business
+  step        TEXT NOT NULL,  -- start(쓰기 시작) / ready(필수 다 채움) / submit(접수 버튼) / done(접수 완료) / fail(접수 오류) / leave(접수 안 하고 나감)
+  field       TEXT,           -- start: 처음 건드린 칸, leave: 마지막으로 건드린 칸
+  missing     TEXT,           -- leave: 나갈 때 비어 있던 필수 칸 (쉼표로)
+  device      TEXT,
+  visitor     TEXT,
+  ip_hash     TEXT
+);
+CREATE INDEX IF NOT EXISTS form_events_created_at_idx ON form_events (created_at);

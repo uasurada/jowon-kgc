@@ -23,6 +23,46 @@ interface Traffic {
   kakaoClicks: number;
   telClicks: number;
   clickPages: Item[];
+  forms?: FormFunnel[];
+}
+interface FormFunnel {
+  form: 'personal' | 'business';
+  opened: number; start: number; ready: number; submit: number; done: number; fail: number; leave: number;
+  quitMissing: Item[];
+}
+
+const FORM_NAMES = { personal: '개인 선물 상담', business: '기업·단체 견적' };
+
+/** 신청서 페이지를 연 사람 → 쓰기 시작 → 필수 다 채움 → 접수 완료, 그리고 그만둔 사람이 비워 둔 칸 */
+function FormFunnelRow({ f }: { f: FormFunnel }) {
+  const steps = [
+    { label: '페이지 연 사람', n: f.opened },
+    { label: '쓰기 시작', n: f.start },
+    { label: '필수 다 채움', n: f.ready },
+    { label: '접수 완료', n: f.done },
+  ];
+  const quit = Math.max(f.start - f.done, 0);
+  return (
+    <div className="bg-gray-50 rounded-lg p-4">
+      <p className="text-sm font-bold text-gray-900 mb-3">{FORM_NAMES[f.form]}</p>
+      <div className="grid grid-cols-4 gap-1.5">
+        {steps.map((s, i) => (
+          <div key={s.label} className="bg-white rounded p-2 text-center">
+            <p className="text-lg font-bold text-gray-900">{s.n}<span className="text-xs font-normal text-gray-500">명</span></p>
+            <p className="text-[11px] text-gray-500 leading-tight">{s.label}</p>
+            {i > 0 && steps[i - 1].n > 0 && <p className="text-[10px] text-gray-400">{Math.round((s.n / steps[i - 1].n) * 100)}%</p>}
+          </div>
+        ))}
+      </div>
+      {f.fail > 0 && <p className="text-xs text-red-600 mt-2">접수 버튼을 눌렀는데 오류가 난 사람 {f.fail}명</p>}
+      {quit > 0 && (
+        <p className="text-xs text-gray-600 mt-2">
+          쓰다가 그만둔 {quit}명이 비워 둔 칸:{' '}
+          {f.quitMissing.length ? f.quitMissing.map((m) => `${m.k} ${m.n}`).join(' · ') : '아직 기록 없음'}
+        </p>
+      )}
+    </div>
+  );
 }
 
 const RANGES = [
@@ -172,6 +212,15 @@ export default function TrafficStats() {
             <RankList title="👆 카톡·전화를 누른 곳" items={data.clickPages} unit="회" color="bg-yellow-500" label={(k) => k.replace(/ · (\/[^ ]*)$/, (m, p) => ` · ${PAGE_NAMES[p] ?? p}`)} />
           </div>
 
+          {data.forms && (
+            <div className="mt-5">
+              <p className="text-sm font-bold text-gray-900 mb-2">📝 상담 신청서를 어디까지 썼나 (사람 기준)</p>
+              <div className="grid sm:grid-cols-2 gap-3">
+                {data.forms.map((f) => <FormFunnelRow key={f.form} f={f} />)}
+              </div>
+            </div>
+          )}
+
           <ul className="text-[11px] text-gray-500 mt-4 leading-relaxed list-disc pl-4">
             <li>지역은 IP로 추정한 값이라 휴대폰 데이터(LTE·5G)는 실제 위치와 다를 수 있습니다.</li>
             <li>
@@ -179,6 +228,7 @@ export default function TrafficStats() {
               {data.adminViews > 0 && <> (이 기간 {data.adminViews}회 제외)</>}.
             </li>
             <li>카톡·전화 버튼은 누른 횟수입니다. 실제로 연락이 왔는지는 매장에서 확인해 주세요.</li>
+            <li>신청서 기록은 2026년 12월 3일부터 쌓입니다. 손님이 입력한 내용은 저장하지 않고 어느 칸까지 왔는지만 남깁니다.</li>
             <li>QR·전단에는 주소 뒤에 <code className="bg-gray-100 px-1 rounded">?src=qr-bag</code>처럼 꼬리표를 붙이면 따로 집계됩니다.</li>
           </ul>
         </>

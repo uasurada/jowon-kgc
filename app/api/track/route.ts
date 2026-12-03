@@ -33,6 +33,18 @@ export async function POST(request: NextRequest) {
       `;
       return new NextResponse(null, { status: 204 });
     }
+    // 상담 신청서 진행 단계
+    if (typeof body.formStep === 'string') {
+      const form = body.form === 'personal' || body.form === 'business' ? body.form : null;
+      const step = ['start', 'ready', 'submit', 'done', 'fail', 'leave'].includes(body.formStep) ? body.formStep : null;
+      if (!form || !step) return new NextResponse(null, { status: 204 });
+      const text = (v: unknown, max: number) => (typeof v === 'string' && v ? v.slice(0, max) : null);
+      await sql`
+        INSERT INTO form_events (form, step, field, missing, device, visitor, ip_hash)
+        VALUES (${form}, ${step}, ${text(body.field, 40)}, ${text(body.missing, 200)}, ${meta.device}, ${visitor || meta.ipHash}, ${meta.ipHash})
+      `;
+      return new NextResponse(null, { status: 204 });
+    }
     const entry = body.entry === true;
 
     await sql`
@@ -49,6 +61,7 @@ export async function POST(request: NextRequest) {
     if (Math.random() < 0.01) {
       await sql`DELETE FROM page_views WHERE created_at < now() - interval '400 days'`;
       await sql`DELETE FROM contact_clicks WHERE created_at < now() - interval '400 days'`;
+      await sql`DELETE FROM form_events WHERE created_at < now() - interval '400 days'`;
     }
   } catch (e) {
     console.error('track failed:', e);

@@ -7,6 +7,7 @@ const SESSION_KEY = 'kgc_session';
 const PAGE_AT_KEY = 'kgc_pv_at';  // 현재 페이지를 연 시각
 const ADMIN_MARK_KEY = 'kgc_admin_mark'; // 관리자 표시를 보낸 날짜 (하루 한 번)
 const STORE_KEY = 'kgc_store';    // 매장 태블릿 브라우저도 통계에서 뺀다
+const FORM_PENDING_KEY = 'kgc_form_pending'; // 쓰다 만 신청서 (페이지를 떠날 때 보낸 기록이 유실될 때를 대비)
 
 export interface Attribution {
   src: string | null;
@@ -83,6 +84,7 @@ export function recordPageView(pathname: string) {
   ss?.setItem(SESSION_KEY, '1');
 
   if (!countable(ls)) return;
+  resendPendingForm(ls, pathname);
   // 받는 분 링크의 토큰은 통계에 남기지 않는다
   const path = pathname.startsWith('/gift/') ? '/gift' : pathname;
   send(JSON.stringify({ path, entry, src, ref, visitor }));
@@ -117,4 +119,30 @@ export function getAttribution(): Attribution {
     visitor: ls?.getItem(VISITOR_KEY) ?? null,
     elapsedSec: pageAt ? Math.round((Date.now() - pageAt) / 1000) : null,
   };
+}
+
+/** 쓰다 만 신청서가 메모돼 있으면 다른 페이지를 열 때 '그만둠'으로 한 번 더 보낸다 (같은 사람은 마지막 기록만 집계) */
+function resendPendingForm(ls: Storage | null, pathname: string) {
+  try {
+    const p = JSON.parse(ls?.getItem(FORM_PENDING_KEY) || 'null');
+    if (!p || pathname === `/${p.form}`) return;
+    ls?.removeItem(FORM_PENDING_KEY);
+    recordFormStep(p.form, 'leave', p.field, p.missing);
+  } catch { /* 없음 */ }
+}
+
+/** 신청서를 쓰는 동안 현재 상태를 메모 (null이면 지움: 접수 완료) */
+export function setPendingForm(form: string, state: { field: string | null; missing: string[] } | null) {
+  const ls = store('local');
+  try {
+    if (state) ls?.setItem(FORM_PENDING_KEY, JSON.stringify({ form, ...state }));
+    else ls?.removeItem(FORM_PENDING_KEY);
+  } catch { /* 저장소를 못 쓰면 메모 없이 */ }
+}
+
+/** 상담 신청서 진행 단계 기록. 입력한 값은 보내지 않고 칸 이름만 보낸다 */
+export function recordFormStep(form: string, step: string, field?: string | null, missing?: string[]) {
+  const ls = store('local');
+  if (!countable(ls)) return;
+  send(JSON.stringify({ formStep: step, form, field: field ?? null, missing: missing?.join(',') || null, path: location.pathname, visitor: visitorId(ls) }));
 }

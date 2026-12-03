@@ -39,6 +39,37 @@ export async function getTrafficStats(days: number) {
     [days],
   ).catch(() => [])) as Row[];
 
+  // 상담 신청서를 어디까지 썼나 (사람 기준). 표가 아직 없으면 빈 값으로
+  const FE = `SELECT * FROM form_events WHERE created_at >= ${SINCE} AND NOT ${isAdminRow('form_events')}`;
+  const [opened, steps, quitMissing] = await Promise.all([
+    pv(`path AS k, count(DISTINCT visitor)::int AS n`, `AND path IN ('/personal', '/business') GROUP BY 1`),
+    db.query(
+      `WITH f AS (${FE}) SELECT form, step, count(DISTINCT visitor)::int AS n FROM f GROUP BY 1, 2`,
+      [days],
+    ).catch(() => []),
+    // 접수하지 않고 나간 사람마다 마지막 기록에서 비어 있던 필수 칸
+    db.query(
+      `WITH f AS (${FE}),
+       quit AS (
+         SELECT DISTINCT ON (l.form, l.visitor) l.form, l.missing FROM f l
+         WHERE l.step = 'leave' AND NOT EXISTS (SELECT 1 FROM f d WHERE d.form = l.form AND d.visitor = l.visitor AND d.step = 'done')
+         ORDER BY l.form, l.visitor, l.created_at DESC
+       )
+       SELECT form, trim(m) AS k, count(*)::int AS n FROM quit, unnest(string_to_array(coalesce(missing, '(모두 채움)'), ',')) AS m
+       GROUP BY 1, 2 ORDER BY 3 DESC`,
+      [days],
+    ).catch(() => []),
+  ]);
+  const forms = (['personal', 'business'] as const).map((form) => {
+    const step = (s: string) => n((steps as Row[]).find((r) => r.form === form && r.step === s)?.n);
+    return {
+      form,
+      opened: n((opened as Row[]).find((r) => r.k === `/${form}`)?.n),
+      start: step('start'), ready: step('ready'), submit: step('submit'), done: step('done'), fail: step('fail'), leave: step('leave'),
+      quitMissing: (quitMissing as Row[]).filter((r) => r.form === form).map((r) => ({ k: String(r.k), n: n(r.n) })),
+    };
+  });
+
   // 제품 상세 주소(/products/id)는 제품 이름으로 보여 준다
   const productIds = [...new Set([...(pages as Row[]), ...clicks.map((c) => ({ k: c.path }))]
     .map((r) => String(r.k)).filter((k) => k.startsWith('/products/')).map((k) => k.slice(10)))];
@@ -93,5 +124,6 @@ export async function getTrafficStats(days: number) {
       return { k: `${c.kind === 'kakao' ? '💬 카톡' : '📞 전화'} · ${page}`, n: n(c.n) };
     }),
     orderSources: list(orderSources),
+    forms,
   };
 }

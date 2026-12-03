@@ -8,6 +8,7 @@ import PrivacyConsent from '@/components/PrivacyConsent';
 import ConsultationHeader from '@/components/ConsultationHeader';
 import { ORG_TYPES, isValidEmail } from '@/lib/emailCheck';
 import { getAttribution } from '@/lib/attribution';
+import { useFormFunnel } from '@/lib/useFormFunnel';
 import storePhoto from '../../img/KakaoTalk_20260928_162936624_08.jpg';
 import { KAKAO_URL } from '@/lib/contact';
 import BizReasons from '@/components/BizReasons';
@@ -28,10 +29,22 @@ export default function BusinessOrderConsultation() {
 
   const emailOk = isValidEmail(formData.email);
   const valid = formData.orgType && formData.companyName.trim() && formData.contactName.trim() && formData.phone.trim() && emailOk && formData.quantity && formData.budgetPerUnit && privacyConsent;
+  const missing = [
+    !formData.orgType && '기관 구분',
+    !formData.companyName.trim() && '회사·기관명',
+    !formData.contactName.trim() && '담당자명',
+    !formData.phone.trim() && '연락처',
+    !emailOk && (formData.email ? '이메일(형식 오류)' : '이메일'),
+    !formData.quantity && '주문 수량',
+    !formData.budgetPerUnit && '세트당 예산',
+    !privacyConsent && '개인정보 동의',
+  ].filter((m): m is string => !!m);
+  const funnel = useFormFunnel('business', { ...formData, privacyConsent }, missing);
 
   const handleSubmit = async () => {
     if (!valid) return;
     setIsSubmitting(true);
+    funnel('submit');
     try {
       const res = await fetch('/api/submit', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -43,9 +56,10 @@ ${formData.message}` : ''}` } : formData,
         }),
       });
       const result = await res.json();
+      funnel(result.success ? 'done' : 'fail');
       if (result.success) setSubmitted(true);
       else alert('오류가 발생했습니다: ' + result.error);
-    } catch { alert('네트워크 오류가 발생했습니다. 다시 시도해주세요.'); }
+    } catch { funnel('fail'); alert('네트워크 오류가 발생했습니다. 다시 시도해주세요.'); }
     finally { setIsSubmitting(false); }
   };
 
