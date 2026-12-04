@@ -5,6 +5,7 @@ import { MessageCircle, Sparkles } from 'lucide-react';
 import ConsultationHeader from '@/components/ConsultationHeader';
 import ProductBrowser from '@/components/ProductBrowser';
 import SeasonNote from '@/components/SeasonNote';
+import PromoNote from '@/components/PromoNote';
 import { getSettings, getVisibleProducts } from '@/lib/products';
 import { KAKAO_URL } from '@/lib/contact';
 
@@ -34,7 +35,7 @@ export default async function ProductsPage() {
       </section>
       <div className="pd-wrap">
         {settings.seasonOn && <SeasonNote text={settings.seasonText} />}
-        {settings.promoOn && <p className="pd-promo">{settings.promoText}</p>}
+        {settings.promoOn && <PromoNote text={settings.promoText} />}
         <ProductBrowser products={products} priceMode={settings.priceMode} />
         {settings.priceMode !== 'hidden' && (
           <p className="pd-price-note">가격은 정관장 공식 정가 기준입니다. 명절·행사 할인은 매장으로 문의해 주세요.</p>

@@ -9,6 +9,7 @@ import BackToRecommend from '@/components/BackToRecommend';
 import ConsultationHeader from '@/components/ConsultationHeader';
 import ProductCard from '@/components/ProductCard';
 import SeasonNote from '@/components/SeasonNote';
+import PromoNote from '@/components/PromoNote';
 import { getProduct, getSettings, getVisibleProducts } from '@/lib/products';
 import { TAGS, priceLines } from '@/lib/productInfo';
 import { KAKAO_URL } from '@/lib/contact';
@@ -82,7 +83,7 @@ export default async function ProductPage({ params }: Props) {
               <b>견적 받기 <ArrowRight size={15} /></b>
             </Link>
             {settings.seasonOn && <SeasonNote text={settings.seasonText} />}
-            {settings.promoOn && <p className="pd-promo">{settings.promoText}</p>}
+            {settings.promoOn && <PromoNote text={settings.promoText} />}
 
             <dl className="pd-spec">
               {p.form && <><dt>형태</dt><dd>{p.form}</dd></>}

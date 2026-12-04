@@ -3,6 +3,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import MobileNav from '@/components/MobileNav';
 import SeasonNote from '@/components/SeasonNote';
+import EventStrip from '@/components/EventStrip';
+import { activeEvent } from '@/lib/event';
 import { getSettings } from '@/lib/products';
 import {
   ArrowRight, BookOpen, Building2, Check, ChevronDown, Clock3,
@@ -18,7 +20,7 @@ import { KAKAO_URL } from '@/lib/contact';
 
 export const metadata: Metadata = { alternates: { canonical: '/' } };
 
-// 명절 안내 띠를 관리자 설정으로 켜고 끄므로 10분마다 다시 만든다
+// 명절 안내 띠(관리자 설정)와 행사 띠(행사 기간)가 바뀌므로 10분마다 다시 만든다
 export const revalidate = 600;
 
 const kakaoUrl = KAKAO_URL;
@@ -48,6 +50,7 @@ const faqSchema = {
 
 export default async function LandingPage() {
   const settings = await getSettings().catch(() => null);
+  const event = activeEvent();
   return (
     <main className="site-shell">
       <div className="notice-bar">
@@ -71,6 +74,8 @@ export default async function LandingPage() {
         </div>
         <MobileNav />
       </header>
+
+      {event && <EventStrip event={event} />}
 
       <section className="hero">
         <div className="hero-photo">

@@ -874,3 +874,40 @@ a.pd-card:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(36,2
 .rc-store .pd-card-image { width: 100%; height: 150px; padding-top: 0; overflow: hidden; }
 .rc-store .pd-card-image img { position: static !important; display: block; width: 100% !important; height: 100% !important; }
 @media (min-width: 768px) { .rc-store .pd-card-image { height: 180px; } }
+
+/* 매장 행사: 홈 행사 띠 · 제품 화면 행사 문구 링크 · /event 페이지 */
+.event-strip { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 10px 28px; background: var(--kgc-red); color: #fff; font-size: 14px; font-weight: 700; }
+.event-strip:hover { background: #a90e26; }
+.event-strip-tag { flex-shrink: 0; padding: 2px 8px; border: 1px solid rgba(255,255,255,.7); border-radius: 99px; font-size: 11px; letter-spacing: .02em; }
+.event-strip-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.event-strip-text em { font-style: normal; color: rgba(255,255,255,.8); font-weight: 500; }
+.event-strip svg { flex-shrink: 0; }
+.pd-promo-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pd-promo-link span { line-height: 1.5; }
+.pd-promo-link b { flex-shrink: 0; display: inline-flex; align-items: center; gap: 2px; font-size: 13px; }
+.ev-cal { display: inline; vertical-align: -2px; }
+.ev-wrap { padding-top: 40px; }
+.ev-layout { display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 36px; align-items: start; }
+.ev-poster img { display: block; width: 100%; height: auto; border: 1px solid #e4ded5; }
+.ev-items { list-style: none; display: grid; gap: 10px; }
+.ev-items li { display: flex; gap: 16px; align-items: flex-start; padding: 18px 20px; background: #fff; border: 1px solid #e4ded5; }
+.ev-items b { flex-shrink: 0; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: var(--kgc-red); color: #fff; font-size: 14px; }
+.ev-items div { display: grid; gap: 3px; min-width: 0; }
+.ev-items strong { font-size: 17px; letter-spacing: -.03em; line-height: 1.45; word-break: keep-all; }
+.ev-items span { color: #4b4640; font-size: 14px; line-height: 1.5; word-break: keep-all; }
+.ev-items small { color: #8a8379; font-size: 12.5px; }
+.ev-notes { list-style: none; margin-top: 16px; display: grid; gap: 6px; color: #6f6961; font-size: 13px; line-height: 1.6; word-break: keep-all; }
+.ev-notes li { display: flex; gap: 6px; }
+.ev-notes svg { flex-shrink: 0; margin-top: 4px; color: var(--kgc-red); }
+@media (max-width: 899px) {
+  .ev-layout { grid-template-columns: 1fr; gap: 24px; }
+  .ev-poster { max-width: 480px; margin: 0 auto; width: 100%; }
+}
+@media (max-width: 767px) {
+  .event-strip { justify-content: flex-start; padding: 10px 16px; font-size: 13px; gap: 8px; }
+  .event-strip svg { margin-left: auto; }
+  .ev-wrap { padding-top: 24px; }
+  .ev-items li { padding: 15px 16px; gap: 12px; }
+  .ev-items strong { font-size: 15.5px; }
+}
+@media (max-width: 480px) { .event-strip-text em { display: none; } }
