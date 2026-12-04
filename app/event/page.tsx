@@ -78,6 +78,7 @@ export default function EventPage() {
             <div className="pd-cta" data-track="event">
               <p><strong>행사 제품이 궁금하세요?</strong> 재고와 적용 여부를 전화·카톡으로 먼저 확인해 드려요.<br />경기 수원시 장안구 경수대로 935 동양파라곤 1층 105호 · 월–토 10:00–20:00</p>
               <div className="sl-cta-actions">
+                <a href={KAKAO_URL} target="_blank" rel="noopener noreferrer" className="button button-kakao"><MessageCircle size={16} />카톡으로 물어보기</a>
                 <a href={TEL_HREF} className="button button-dark"><Phone size={16} />{STORE_TEL}</a>
                 <a href={NAVER_PLACE_URL} target="_blank" rel="noopener noreferrer" className="button button-dark"><Navigation size={16} />길찾기</a>
               </div>
